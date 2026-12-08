@@ -483,6 +483,7 @@
                   "api-reference/type-aliases/WAMediaUpload",
                   "api-reference/type-aliases/WAMediaUploadFunction",
                   "api-reference/type-aliases/WAMessage",
+                  "api-reference/type-aliases/WAMessageAssociationType",
                   "api-reference/type-aliases/WAMessageContent",
                   "api-reference/type-aliases/WAMessageCursor",
                   "api-reference/type-aliases/WAMessageKey",
