@@ -114,7 +114,9 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           publish=true
           reason=''
-          if [ "$GATE_PASSED" != 'true' ]; then
+          if [ "$GITHUB_REPOSITORY" != 'WhiskeySockets/Baileys' ]; then
+            publish=false; reason='SayCloo fork does not publish the upstream protococktail package'
+          elif [ "$GATE_PASSED" != 'true' ]; then
             publish=false; reason='Baileys fails against the new schema'
           elif npm view "protococktail@$version" version >/dev/null 2>&1; then
             publish=false; reason="protococktail@$version is already on npm"
@@ -177,7 +179,7 @@ jobs:
       # Tags pushed with GITHUB_TOKEN start no workflow, but a dispatch does. proto-release.yml is the
       # file npm trusts for protococktail, so publishing stays there.
       - name: Publish through proto-release.yml
-        if: steps.plan.outputs.publish == 'true' && steps.pr.outputs.pull-request-head-sha != ''
+        if: github.repository == 'WhiskeySockets/Baileys' && steps.plan.outputs.publish == 'true' && steps.pr.outputs.pull-request-head-sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run proto-release.yml --repo "$GITHUB_REPOSITORY" --ref update-proto/stable

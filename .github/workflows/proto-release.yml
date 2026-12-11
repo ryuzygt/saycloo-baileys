@@ -80,7 +80,7 @@ jobs:
 
   publish:
     needs: gate
-    if: needs.gate.outputs.publish == 'true'
+    if: needs.gate.outputs.publish == 'true' && github.repository == 'WhiskeySockets/Baileys'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
